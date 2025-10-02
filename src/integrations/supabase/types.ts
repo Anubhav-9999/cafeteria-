@@ -133,41 +133,279 @@ export type Database = {
       orders: {
         Row: {
           created_at: string | null
+          estimated_waiting_time: number | null
           id: string
+          order_type: string
+          payment_method: string | null
           payment_status: string
           pickup_time: string
           special_instructions: string | null
           status: string
           stripe_payment_intent_id: string | null
+          table_number: string | null
           total_amount: number
           updated_at: string | null
           user_id: string
         }
         Insert: {
           created_at?: string | null
+          estimated_waiting_time?: number | null
           id?: string
+          order_type?: string
+          payment_method?: string | null
           payment_status?: string
           pickup_time: string
           special_instructions?: string | null
           status?: string
           stripe_payment_intent_id?: string | null
+          table_number?: string | null
           total_amount: number
           updated_at?: string | null
           user_id: string
         }
         Update: {
           created_at?: string | null
+          estimated_waiting_time?: number | null
           id?: string
+          order_type?: string
+          payment_method?: string | null
           payment_status?: string
           pickup_time?: string
           special_instructions?: string | null
           status?: string
           stripe_payment_intent_id?: string | null
+          table_number?: string | null
           total_amount?: number
           updated_at?: string | null
           user_id?: string
         }
         Relationships: []
+      }
+      coupons: {
+        Row: {
+          applicable_days: string[] | null
+          code: string
+          created_at: string | null
+          description: string | null
+          discount_type: string
+          discount_value: number
+          id: string
+          is_active: boolean | null
+          minimum_order_amount: number | null
+          updated_at: string | null
+          usage_limit: number | null
+          used_count: number | null
+          valid_from: string | null
+          valid_until: string | null
+        }
+        Insert: {
+          applicable_days?: string[] | null
+          code: string
+          created_at?: string | null
+          description?: string | null
+          discount_type: string
+          discount_value: number
+          id?: string
+          is_active?: boolean | null
+          minimum_order_amount?: number | null
+          updated_at?: string | null
+          usage_limit?: number | null
+          used_count?: number | null
+          valid_from?: string | null
+          valid_until?: string | null
+        }
+        Update: {
+          applicable_days?: string[] | null
+          code?: string
+          created_at?: string | null
+          description?: string | null
+          discount_type?: string
+          discount_value?: number
+          id?: string
+          is_active?: boolean | null
+          minimum_order_amount?: number | null
+          updated_at?: string | null
+          usage_limit?: number | null
+          used_count?: number | null
+          valid_from?: string | null
+          valid_until?: string | null
+        }
+        Relationships: []
+      }
+      coupon_usage: {
+        Row: {
+          coupon_id: string
+          discount_amount: number
+          id: string
+          order_id: string
+          used_at: string | null
+          user_id: string
+        }
+        Insert: {
+          coupon_id: string
+          discount_amount: number
+          id?: string
+          order_id: string
+          used_at?: string | null
+          user_id: string
+        }
+        Update: {
+          coupon_id?: string
+          discount_amount?: number
+          id?: string
+          order_id?: string
+          used_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coupon_usage_coupon_id_fkey"
+            columns: ["coupon_id"]
+            isOneToOne: false
+            referencedRelation: "coupons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coupon_usage_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      dining_tables: {
+        Row: {
+          capacity: number
+          created_at: string | null
+          id: string
+          is_available: boolean | null
+          location: string | null
+          table_number: string
+          updated_at: string | null
+        }
+        Insert: {
+          capacity: number
+          created_at?: string | null
+          id?: string
+          is_available?: boolean | null
+          location?: string | null
+          table_number: string
+          updated_at?: string | null
+        }
+        Update: {
+          capacity?: number
+          created_at?: string | null
+          id?: string
+          is_available?: boolean | null
+          location?: string | null
+          table_number?: string
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      table_reservations: {
+        Row: {
+          created_at: string | null
+          duration_hours: number | null
+          id: string
+          party_size: number
+          reservation_date: string
+          reservation_time: string
+          special_occasion: string | null
+          special_requests: string | null
+          status: string
+          table_id: string
+          total_amount: number | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          duration_hours?: number | null
+          id?: string
+          party_size: number
+          reservation_date: string
+          reservation_time: string
+          special_occasion?: string | null
+          special_requests?: string | null
+          status?: string
+          table_id: string
+          total_amount?: number | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          duration_hours?: number | null
+          id?: string
+          party_size?: number
+          reservation_date?: string
+          reservation_time?: string
+          special_occasion?: string | null
+          special_requests?: string | null
+          status?: string
+          table_id?: string
+          total_amount?: number | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "table_reservations_table_id_fkey"
+            columns: ["table_id"]
+            isOneToOne: false
+            referencedRelation: "dining_tables"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payment_transactions: {
+        Row: {
+          amount: number
+          created_at: string | null
+          currency: string | null
+          gateway_response: Json | null
+          id: string
+          order_id: string
+          payment_method: string
+          status: string
+          transaction_id: string
+          updated_at: string | null
+        }
+        Insert: {
+          amount: number
+          created_at?: string | null
+          currency?: string | null
+          gateway_response?: Json | null
+          id?: string
+          order_id: string
+          payment_method: string
+          status: string
+          transaction_id: string
+          updated_at?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string | null
+          currency?: string | null
+          gateway_response?: Json | null
+          id?: string
+          order_id?: string
+          payment_method?: string
+          status?: string
+          transaction_id?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_transactions_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {

@@ -1,13 +1,14 @@
-import { Coffee, Menu, ShoppingCart } from "lucide-react";
-import { Button } from "./ui/button";
+import { Coffee, Gift, Menu, ShoppingCart } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Button } from "./ui/button";
 
 interface NavigationProps {
   cartItemCount: number;
   onCartClick: () => void;
+  onBirthdayBookingClick?: () => void;
 }
 
-export const Navigation = ({ cartItemCount, onCartClick }: NavigationProps) => {
+export const Navigation = ({ cartItemCount, onCartClick, onBirthdayBookingClick }: NavigationProps) => {
   return (
     <nav className="bg-card shadow-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -24,6 +25,17 @@ export const Navigation = ({ cartItemCount, onCartClick }: NavigationProps) => {
           </div>
           
           <div className="flex items-center space-x-4">
+            {onBirthdayBookingClick && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={onBirthdayBookingClick}
+                className="hidden md:flex items-center gap-2"
+              >
+                <Gift className="h-4 w-4" />
+                Birthday Party
+              </Button>
+            )}
             <Button
               variant="ghost"
               size="icon"
